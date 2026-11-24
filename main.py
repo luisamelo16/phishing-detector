@@ -11,6 +11,18 @@ df['rotulo'] = df['rotulo'].map({'spam': 1, 'nao_spam': 0})
 X = df['mensagem']
 y = df['rotulo']
 
-print(df.head())
-print("\nContagem de rótulos (1 = spam, 0 = não spam):")
-print(df['rotulo'].value_counts(dropna=False))
+# Divide 80% para treino e 20% para teste
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# Cria o vetorizador
+vetorizador = TfidfVectorizer()
+
+# Aprende o vocabulário APENAS nos dados de treino e transforma em números
+X_train_tfidf = vetorizador.fit_transform(X_train)
+
+# Apenas transforma os dados de teste usando o vocabulário já aprendido
+X_test_tfidf = vetorizador.transform(X_test)
+
+
